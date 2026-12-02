@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İsabet Okulları | Bursluluk Sınavı ve Web Sayfası Kurulum Formu</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">İsabet Okulları — Bursluluk Kurulum Bilgi Formu</h1>
+          <p class="brand-sub" id="headerCampusSubtitle">Kampüs bazlı sınav modülü ve web sayfası veri toplama aracı</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="save-badge is-saved" id="draftBadge">Taslak otomatik korunuyor</span>
+        <button type="button" class="btn btn-sm" id="btnResetDraft" title="Bu kampüsün formunu varsayılana döndür">Sıfırla</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="step-nav" aria-label="Kurulum adımları">
+      <div class="step-nav-head">
+        <span>Kurulum Adımları</span>
+        <span class="tabular" id="stepCounterLabel">1 / 7</span>
+      </div>
+      <ol class="step-list" id="stepList"></ol>
+      <div class="step-progress-bar">
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 14%"></div></div>
+        <p class="progress-caption">
+          <span>Tamamlanma</span>
+          <span class="tabular" id="progressPct">%14</span>
+        </p>
+      </div>
+    </aside>
+
+    <section class="main-panel" id="stepContainer" aria-live="polite">
+      <div class="section-card">
+        <div class="section-body">
+          <div class="notice is-warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <div>
+              <strong>Bu dosya şu an kısıtlı önizleme modunda (JavaScript kapalı) açıldı.</strong>
+              <ol style="margin:8px 0 0 18px; padding:0;">
+                <li><strong>Neden tıklanmıyor?</strong> Android WhatsApp önizleyicisi güvenlik nedeniyle <code>.html</code> dosyalarında etkileşimi kapatır.</li>
+                <li><strong>Telefonda doldurmak için:</strong> Sağ üst <strong>⋮</strong> menüsünden dosyayı kaydedip <strong>Firefox / Samsung İnternet</strong> ile açın (veya Chrome adres çubuğuna <code class="mono">file:///sdcard/Download/Isabet_Bursluluk_Kurulum_Formu.html</code> yazın) <strong>ya da</strong> yöneticinizden doğrudan tıklanabilir web linkini isteyin.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div class="footer-bar-inner">
+      <button type="button" class="btn" id="btnPrev">Önceki Adım</button>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnJumpExport">Özet &amp; Gönderim Ekranına Geç</button>
+        <button type="button" class="btn btn-primary" id="btnNext">Sonraki Adım</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    window.__ISABET_OFFLINE__ = false;
+    window.__ISABET_CONFIG__ = {
+      // Statik barındırmada (Netlify / GitHub Pages) formun e-postanıza düşmesi için:
+      // FormSubmit.co veya Web3Forms adresini buraya yazabilirsiniz (ör. "https://formsubmit.co/ajax/MAIL_ADRESINIZ")
+      externalFormEndpoint: ""
+    };
+  </script>
+  <script src="./form-engine.js"></script>
+</body>
+</html>
